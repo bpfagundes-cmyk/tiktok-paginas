@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autorização – Rascunhos TikTok</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;line-height:1.6}
+code{display:block;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:8px}</style></head>
+<body>
+<h1>Autorização</h1>
+<div id="r">Lendo…</div>
+<script>
+const p=new URLSearchParams(location.search), r=document.getElementById('r');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(p.get('code')){r.innerHTML='<p>Copie o código abaixo e cole no workflow <b>Autorizar TikTok</b> do GitHub (campo “codigo”). Ele vale por poucos minutos.</p><code>'+esc(p.get('code'))+'</code>';}
+else{r.textContent='Nenhum código recebido. Erro: '+(p.get('error_description')||p.get('error')||'desconhecido');}
+</script>
+</body></html>
